@@ -2,30 +2,30 @@
 
 > **Transforme seu suor em conquistas.** Um aplicativo de apostas em desafios fitness em grupo, focado em gamificação, saúde e engajamento social.
 
-## 🚀 Sobre o Projeto
+## Sobre o Projeto
 
 O **PushOn** não é apenas um rastreador de exercícios. É uma plataforma onde a disciplina é recompensada. A ideia central é que usuários possam criar ou entrar em grupos de desafios (ex: "10k passos por dia durante 30 dias"), onde há um sistema de apostas e recompensas.
 
 Quem cumpre os objetivos ganha; quem falha ajuda a impulsionar o prêmio dos vencedores. O objetivo é usar o incentivo financeiro ou social para combater o sedentarismo.
 
-## ✨ Funcionalidades Principais
+## Funcionalidades Principais
 
-### 🏆 Desafios em Grupo
+### Desafios em Grupo
 Entre em competições de curto e longo prazo com amigos ou desconhecidos. Crie seus próprios desafios personalizados ou participe de desafios já existentes na comunidade.
 
-### 💰 Sistema de Apostas (Social Betting)
+### Sistema de Apostas (Social Betting)
 Coloque "stakes" em seus objetivos para aumentar o comprometimento. Quanto maior a aposta, maior o compromisso com o sucesso.
 
-### 🎁 Recompensas
+### Recompensas
 Ganhe prêmios, badges ou créditos ao completar as metas do grupo. O sistema de recompensas motiva a continuação de hábitos saudáveis.
 
-### 📊 Ranking em Tempo Real
+### Ranking em Tempo Real
 Acompanhe quem está liderando o desafio no leaderboard integrado. Visualize seu progresso em relação aos outros participantes.
 
-### 📱 Check-in de Treino
+### Check-in de Treino
 Validação de atividades para garantir a transparência das apostas. Registre suas atividades com foto ou dados de saúde sincronizados.
 
-## 🛠️ Stack Tecnológico
+## Stack Tecnológico
 
 - **Frontend**: React Native / Expo
 - **Estado Global**: React Context API
@@ -34,7 +34,7 @@ Validação de atividades para garantir a transparência das apostas. Registre s
 - **Geolocalização**: Serviço de Geolocalização integrado
 - **API**: Backend customizado
 
-### ⚙️ Conexão com o Backend
+### Conexão com o Backend
 
 Este frontend consome uma **API customizada** para o funcionamento completo das funcionalidades de apostas e desafios. A arquitetura separada entre frontend e backend garante:
 
@@ -42,9 +42,9 @@ Este frontend consome uma **API customizada** para o funcionamento completo das 
 - **Performance**: Processamento pesado de rankings é realizado no backend
 - **Escalabilidade**: A mesma API pode alimentar múltiplas plataformas (Web, Android, iOS)
 
-> 📚 Para mais informações sobre a API, consulte o repositório do [App.Fitness Backend](https://github.com/msantt/App.Fitness)
+> Para mais informações sobre a API, consulte o repositório do [App.Fitness Backend](https://github.com/msantt/App.Fitness)
 
-## 📁 Estrutura do Projeto
+## Estrutura do Projeto
 
 ```
 FrontAppFitness/
@@ -66,7 +66,7 @@ FrontAppFitness/
 └── package.json     # Dependências do projeto
 ```
 
-## 🚀 Como Começar
+## Como Começar
 
 ### Pré-requisitos
 
@@ -100,7 +100,7 @@ yarn start
    - Escanear o QR code com o aplicativo Expo Go
    - Ou utilizar um emulador Android/iOS
 
-## 📱 Principais Telas
+## Principais Telas
 
 | Tela | Descrição |
 |------|-----------|
@@ -119,7 +119,7 @@ yarn start
 | **Notificacao** | Centro de notificações |
 | **CheckInFlow** | Fluxo de validação de atividades |
 
-## 🔑 Principais Componentes
+## Principais Componentes
 
 - **Button, CustomButton**: Componentes de botão reutilizáveis
 - **Modal, ModalConfirm, ModalFeedback**: Modais para confirmações e feedback
@@ -131,11 +131,11 @@ yarn start
 - **BackgroundDefault, BackgroundWelcome**: Componentes de background
 - **NotificationBell**: Badge de notificações
 
-## 🔐 Autenticação
+## Autenticação
 
 O projeto utiliza um contexto de autenticação (`AuthContext`) para gerenciar o estado de login e dados do usuário. Localize em: [src/context/AuthContext.js](src/context/AuthContext.js)
 
-## 🌐 Serviços
+## Serviços
 
 ### API
 Comunicação com o backend: [services/api.js](services/api.js)
@@ -146,15 +146,15 @@ Gerenciamento de uploads de mídia: [services/cloudinaryService.js](services/clo
 ### Geolocalização
 Serviço de localização integrado: [services/geolocationService.js](services/geolocationService.js)
 
-## 🎨 Tema e Estilos
+## Tema e Estilos
 
 O projeto utiliza um sistema de tema centralizado em [styles/theme.js](styles/theme.js) para manter consistência visual em toda a aplicação.
 
-## 📝 Licença
+## Licença
 
 Este projeto está sob a licença MIT. Veja o arquivo LICENSE para mais detalhes.
 
-## 👥 Suporte
+## Suporte
 
 Encontrou um problema? Abra uma issue no repositório e descreva seu problema com o máximo de detalhe possível.
 
