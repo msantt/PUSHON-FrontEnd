@@ -1,173 +1,144 @@
-﻿# PushOn 🏅💰
+﻿# PushOn
 
-> **Transforme seu suor em conquistas.** Um aplicativo de apostas em desafios fitness em grupo, focado em gamificação, saúde e engajamento social.
+**App mobile de desafios fitness em grupo.** Os participantes entram em grupos, apostam um valor em desafios e comprovam cada treino com foto e localização. Quem cumpre, sobe no ranking e divide o prêmio.
 
-## Sobre o Projeto
+![React Native](https://img.shields.io/badge/React_Native-0.79-61DAFB?logo=react&logoColor=black)
+![Expo](https://img.shields.io/badge/Expo-53-000020?logo=expo&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?logo=cloudinary&logoColor=white)
 
-O **PushOn** não é apenas um rastreador de exercícios. É uma plataforma onde a disciplina é recompensada. A ideia central é que usuários possam criar ou entrar em grupos de desafios (ex: "10k passos por dia durante 30 dias"), onde há um sistema de apostas e recompensas.
+Projeto em equipe do curso técnico no SENAI. Este repositório é o **front-end**; as regras de negócio ficam no back-end em Java + Spring Boot (PUSHON-BackEnd).
 
-Quem cumpre os objetivos ganha; quem falha ajuda a impulsionar o prêmio dos vencedores. O objetivo é usar o incentivo financeiro ou social para combater o sedentarismo.
+---
 
-## Funcionalidades Principais
+## Sumário
 
-### Desafios em Grupo
-Entre em competições de curto e longo prazo com amigos ou desconhecidos. Crie seus próprios desafios personalizados ou participe de desafios já existentes na comunidade.
+- [Sobre](#sobre)
+- [Funcionalidades](#funcionalidades)
+- [Como funciona o check-in](#como-funciona-o-check-in)
+- [Arquitetura](#arquitetura)
+- [Rodar na sua máquina](#rodar-na-sua-máquina)
+- [Equipe](#equipe)
+- [Limites conhecidos](#limites-conhecidos)
 
-### Sistema de Apostas (Social Betting)
-Coloque "stakes" em seus objetivos para aumentar o comprometimento. Quanto maior a aposta, maior o compromisso com o sucesso.
+---
 
-### Recompensas
-Ganhe prêmios, badges ou créditos ao completar as metas do grupo. O sistema de recompensas motiva a continuação de hábitos saudáveis.
+## Sobre
 
-### Ranking em Tempo Real
-Acompanhe quem está liderando o desafio no leaderboard integrado. Visualize seu progresso em relação aos outros participantes.
+A ideia é usar o compromisso financeiro contra o sedentarismo. Um grupo cria um desafio (por exemplo, treinar 4 vezes por semana durante 30 dias), cada participante aposta um valor e registra seus treinos com check-in. No fim, o ranking define quem leva o prêmio.
 
-### Check-in de Treino
-Validação de atividades para garantir a transparência das apostas. Registre suas atividades com foto ou dados de saúde sincronizados.
+O app cuida das telas e da experiência; validação das apostas, cálculo do ranking e divisão do prêmio são feitos no servidor.
 
-## Stack Tecnológico
+---
 
-- **Frontend**: React Native / Expo
-- **Estado Global**: React Context API
-- **Autenticação**: Autenticação customizada (AuthContext)
-- **Armazenamento de Mídia**: Cloudinary
-- **Geolocalização**: Serviço de Geolocalização integrado
-- **API**: Backend customizado
+## Funcionalidades
 
-### Conexão com o Backend
+| Área | O que o usuário faz |
+| --- | --- |
+| **Conta** | Cadastro em 4 etapas (com foto de perfil), login e recuperação de senha |
+| **Grupos** | Cria grupos, encontra grupos existentes e entra neles |
+| **Desafios** | Cria desafios com datas e valor de aposta, participa, acompanha e desiste |
+| **Check-in** | Comprova o treino com foto e localização |
+| **Ranking** | Vê a classificação de cada desafio |
+| **Carteira** | Deposita e saca saldo para as apostas |
+| **Perfil** | Edita o próprio perfil e visita o de outros participantes |
+| **Notificações** | Recebe avisos do app |
 
-Este frontend consome uma **API customizada** para o funcionamento completo das funcionalidades de apostas e desafios. A arquitetura separada entre frontend e backend garante:
+---
 
-- **Segurança**: Regras de apostas e dados sensíveis ficam protegidos no servidor
-- **Performance**: Processamento pesado de rankings é realizado no backend
-- **Escalabilidade**: A mesma API pode alimentar múltiplas plataformas (Web, Android, iOS)
+## Como funciona o check-in
 
-> Para mais informações sobre a API, consulte o repositório do [App.Fitness Backend](https://github.com/msantt/App.Fitness)
-
-## Estrutura do Projeto
-
-```
-FrontAppFitness/
-├── assets/              # Recursos estáticos
-│   ├── fontes/         # Fontes personalizadas
-│   ├── icon/           # Ícones da aplicação
-│   └── imagens/        # Imagens e mídia
-├── components/         # Componentes reutilizáveis
-├── pages/             # Telas da aplicação
-├── navigation/        # Configuração de navegação
-├── services/          # Serviços (API, Cloudinary, etc)
-├── src/              # Código adicional (contextos, serviços)
-├── styles/           # Temas e estilos globais
-├── utils/            # Utilitários diversos
-├── App.js           # Componente principal
-├── index.js         # Ponto de entrada
-├── app.json         # Configuração do Expo
-├── tsconfig.json    # Configuração TypeScript
-└── package.json     # Dependências do projeto
+```mermaid
+flowchart LR
+    A[Localização<br/>expo-location] --> B[Foto do treino<br/>expo-camera]
+    B --> C[Envio da foto<br/>Cloudinary]
+    C --> D[Check-in salvo<br/>back-end]
+    D --> E[Ranking atualizado]
 ```
 
-## Como Começar
+Cada passo é um componente próprio (`LocationStep`, `PhotoCaptureStep`, `LoadingStep`, `ConfirmationStep`) orquestrado por `pages/CheckInFlow.js`.
 
-### Pré-requisitos
+---
 
-- Node.js >= 14.x
-- npm ou yarn
-- Expo CLI: `npm install -g expo-cli`
+## Arquitetura
 
-### Instalação
+```text
+PUSHON-FrontEnd/
+├── App.js                # Ponto de partida do app
+├── navigation/           # Rotas entre as telas (React Navigation)
+├── pages/                # Telas: login, cadastro, grupos, desafios, ranking, perfil...
+├── components/           # Peças reutilizáveis: botões, cards, modais, etapas do check-in
+├── services/
+│   ├── api.js            # Todas as chamadas ao back-end
+│   ├── cloudinaryService.js
+│   └── geolocationService.js
+├── src/context/          # AuthContext: usuário logado
+├── styles/               # Tema e estilos globais
+└── assets/               # Fontes, ícones e imagens
+```
 
-1. Clone o repositório:
+| Tecnologia | Para quê |
+| --- | --- |
+| **React Native + Expo** | App para Android e iOS com um só código |
+| **React Navigation** | Navegação entre as telas |
+| **Context API** | Estado do usuário logado |
+| **AsyncStorage** | Guardar dados no próprio aparelho |
+| **expo-camera / expo-image-picker** | Foto do check-in e do perfil |
+| **expo-location** | Localização do check-in |
+| **Cloudinary** | Hospedagem das imagens |
+
+---
+
+## Rodar na sua máquina
+
+**Pré-requisitos:** Node.js 20 LTS e o app **Expo Go** no celular (ou um emulador Android/iOS).
+
+**1. Instale as dependências**
+
 ```bash
 git clone https://github.com/msantt/PUSHON-FrontEnd.git
 cd PUSHON-FrontEnd
-```
-
-2. Instale as dependências:
-```bash
 npm install
-# ou
-yarn install
 ```
 
-3. Configure o ambiente: copie o `.env.example` para `.env` e preencha o endereço do back-end e os dados do Cloudinary.
+**2. Configure o ambiente:** copie o `.env.example` para `.env` e preencha.
+
 ```bash
 cp .env.example .env
 ```
 
 | Variável | O que é |
 | --- | --- |
-| `EXPO_PUBLIC_API_URL` | Endereço do [PUSHON-BackEnd](https://github.com/msantt/PUSHON-BackEnd), ex.: `http://192.168.0.10:8080` |
+| `EXPO_PUBLIC_API_URL` | Endereço do back-end, ex.: `http://192.168.0.10:8080` |
 | `EXPO_PUBLIC_CLOUDINARY_CLOUD_NAME` | Nome da conta no Cloudinary |
 | `EXPO_PUBLIC_CLOUDINARY_UPLOAD_PRESET` | Upload preset usado para as fotos |
 
-O `.env` não vai para o Git, então endereços e contas ficam fora do repositório.
+O `.env` não vai para o Git: endereços e contas ficam fora do repositório. Se faltar alguma variável, o app avisa.
 
-4. Inicie o projeto:
+**3. Suba o app**
+
 ```bash
-npm start
-# ou
-yarn start
+npx expo start
 ```
 
-5. Abra em seu dispositivo:
-   - Escanear o QR code com o aplicativo Expo Go
-   - Ou utilizar um emulador Android/iOS
+Escaneie o QR code com o Expo Go. O celular e o computador precisam estar na mesma rede.
 
-## Principais Telas
+---
 
-| Tela | Descrição |
-|------|-----------|
-| **LoginScreen** | Autenticação de usuários |
-| **SignUpScreen** | Registro de novos usuários (fluxo em 4 etapas) |
-| **HomeScreen** | Dashboard principal com desafios ativos |
-| **CriarDesafio** | Criação de novos desafios |
-| **MeusDesafios** | Gerenciamento de desafios do usuário |
-| **DetalhesDesafios** | Visualização de detalhes do desafio |
-| **EncontrarGruposScreen** | Descoberta de grupos e desafios |
-| **CriarGrupoScreen** | Criação de grupos personalizados |
-| **GroupDetailsScreen** | Detalhes e informações do grupo |
-| **Ranking** | Leaderboard em tempo real |
-| **Perfil** | Perfil do usuário logado |
-| **PerfilVisitante** | Visualização de perfis de outros usuários |
-| **Notificacao** | Centro de notificações |
-| **CheckInFlow** | Fluxo de validação de atividades |
+## Equipe
 
-## Principais Componentes
+| | |
+| --- | --- |
+| Caroline Rocha | [@CarolRN1611](https://github.com/CarolRN1611) |
+| Hítalon Saimon | [@HSaimon](https://github.com/HSaimon) |
+| Marlon Santos | [@msantt](https://github.com/msantt) |
 
-- **Button, CustomButton**: Componentes de botão reutilizáveis
-- **Modal, ModalConfirm, ModalFeedback**: Modais para confirmações e feedback
-- **Header, BottomNav**: Navegação e header padrão
-- **ProgressBar**: Exibição de progresso
-- **TimelineList, TimelineItem**: Visualização de cronograma
-- **DesafioCard, InfoCard, StatsCard**: Cards de informação
-- **SelectorWheel, WheelSelector**: Seletores personalizados
-- **BackgroundDefault, BackgroundWelcome**: Componentes de background
-- **NotificationBell**: Badge de notificações
+---
 
-## Autenticação
+## Limites conhecidos
 
-O projeto utiliza um contexto de autenticação (`AuthContext`) para gerenciar o estado de login e dados do usuário. Localize em: [src/context/AuthContext.js](src/context/AuthContext.js)
-
-## Serviços
-
-### API
-Comunicação com o backend: [services/api.js](services/api.js)
-
-### Cloudinary
-Gerenciamento de uploads de mídia: [services/cloudinaryService.js](services/cloudinaryService.js)
-
-### Geolocalização
-Serviço de localização integrado: [services/geolocationService.js](services/geolocationService.js)
-
-## Tema e Estilos
-
-O projeto utiliza um sistema de tema centralizado em [styles/theme.js](styles/theme.js) para manter consistência visual em toda a aplicação.
-
-## Licença
-
-Este projeto está sob a licença MIT. Veja o arquivo LICENSE para mais detalhes.
-
-## Suporte
-
-Encontrou um problema? Abra uma issue no repositório e descreva seu problema com o máximo de detalhe possível.
-
+- **Depende do back-end rodando:** sem ele, as telas abrem mas não carregam dados.
+- **Sem testes automatizados.**
+- **Upload sem assinatura:** o envio de fotos usa um *upload preset* público do Cloudinary. O ideal seria o back-end assinar cada upload.
+- **Sem licença definida:** todos os direitos reservados aos autores.
