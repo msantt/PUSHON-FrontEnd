@@ -1,4 +1,9 @@
-const API_URL = "http://ec2-52-22-160-200.compute-1.amazonaws.com:8080";
+// Endereço do back-end: vem do arquivo .env (veja .env.example), não fica no código.
+const API_URL = process.env.EXPO_PUBLIC_API_URL;
+
+if (!API_URL) {
+  console.warn("EXPO_PUBLIC_API_URL não definida: crie o arquivo .env a partir do .env.example.");
+}
 
 export const apiService = {
   salvarCheckIn: async (payload) => {

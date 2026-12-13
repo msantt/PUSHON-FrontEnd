@@ -1,4 +1,12 @@
+// Conta e preset do Cloudinary: vêm do arquivo .env (veja .env.example), não ficam no código.
+const CLOUD_NAME = process.env.EXPO_PUBLIC_CLOUDINARY_CLOUD_NAME;
+const UPLOAD_PRESET = process.env.EXPO_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
+
 export const uploadImagemParaCloudinary = async (imagemUri) => {
+  if (!CLOUD_NAME || !UPLOAD_PRESET) {
+    throw new Error('Cloudinary não configurado: crie o arquivo .env a partir do .env.example.');
+  }
+
   const data = new FormData();
 
   data.append('file', {
@@ -7,9 +15,9 @@ export const uploadImagemParaCloudinary = async (imagemUri) => {
     name: 'upload.jpg',
   });
   
-  data.append('upload_preset', 'appfitness');
+  data.append('upload_preset', UPLOAD_PRESET);
 
-  const res = await fetch('https://api.cloudinary.com/v1_1/duzlk5puc/image/upload', {
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
     method: 'POST',
     body: data,
     headers: {
