@@ -78,8 +78,8 @@ FrontAppFitness/
 
 1. Clone o repositório:
 ```bash
-git clone https://github.com/seu-usuario/FrontAppFitness.git
-cd FrontAppFitness
+git clone https://github.com/msantt/PUSHON-FrontEnd.git
+cd PUSHON-FrontEnd
 ```
 
 2. Instale as dependências:
@@ -89,14 +89,27 @@ npm install
 yarn install
 ```
 
-3. Inicie o projeto:
+3. Configure o ambiente: copie o `.env.example` para `.env` e preencha o endereço do back-end e os dados do Cloudinary.
+```bash
+cp .env.example .env
+```
+
+| Variável | O que é |
+| --- | --- |
+| `EXPO_PUBLIC_API_URL` | Endereço do [PUSHON-BackEnd](https://github.com/msantt/PUSHON-BackEnd), ex.: `http://192.168.0.10:8080` |
+| `EXPO_PUBLIC_CLOUDINARY_CLOUD_NAME` | Nome da conta no Cloudinary |
+| `EXPO_PUBLIC_CLOUDINARY_UPLOAD_PRESET` | Upload preset usado para as fotos |
+
+O `.env` não vai para o Git, então endereços e contas ficam fora do repositório.
+
+4. Inicie o projeto:
 ```bash
 npm start
 # ou
 yarn start
 ```
 
-4. Abra em seu dispositivo:
+5. Abra em seu dispositivo:
    - Escanear o QR code com o aplicativo Expo Go
    - Ou utilizar um emulador Android/iOS
 
